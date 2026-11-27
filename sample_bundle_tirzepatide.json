@@ -1,0 +1,193 @@
+{
+  "resourceType": "Bundle",
+  "id": "fhir-safety-check-tirzepatide",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:135f7271-eb06-582f-9128-003b7280826a",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "demo-patient-tirzepatide",
+        "name": [
+          {
+            "use": "official",
+            "family": "Patient",
+            "given": [
+              "Demo"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1971-05-04"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3398a270-36dc-5ec8-a508-9bde00c6fe0b",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-t2dm",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "44054006",
+              "display": "Diabetes mellitus type 2"
+            }
+          ],
+          "text": "Type 2 diabetes mellitus"
+        },
+        "subject": {
+          "reference": "Patient/demo-patient-tirzepatide"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fbaadd2e-525c-5222-a940-5c5bcbdd2030",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "medreq-tirzepatide",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "2601723",
+              "display": "tirzepatide"
+            }
+          ],
+          "text": "Mounjaro (tirzepatide) 5 mg once weekly"
+        },
+        "subject": {
+          "reference": "Patient/demo-patient-tirzepatide"
+        },
+        "dosageInstruction": [
+          {
+            "text": "5 mg subcutaneously once weekly on Mondays at 08:00",
+            "timing": {
+              "event": [
+                "2026-11-23T08:00:00+03:00"
+              ],
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "wk",
+                "dayOfWeek": [
+                  "mon"
+                ],
+                "timeOfDay": [
+                  "08:00:00"
+                ]
+              }
+            },
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "34206005",
+                  "display": "Subcutaneous route"
+                }
+              ]
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 5,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e308082d-4b98-5492-b22b-5ac0ecb0aefa",
+      "resource": {
+        "resourceType": "MedicationAdministration",
+        "id": "medadmin-tirzepatide-1",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "2601723",
+              "display": "tirzepatide"
+            }
+          ],
+          "text": "Mounjaro (tirzepatide) 5 mg once weekly"
+        },
+        "subject": {
+          "reference": "Patient/demo-patient-tirzepatide"
+        },
+        "effectiveDateTime": "2026-11-09T08:00:00+03:00",
+        "dosage": {
+          "route": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "34206005",
+                "display": "Subcutaneous route"
+              }
+            ]
+          },
+          "dose": {
+            "value": 5,
+            "unit": "mg",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg"
+          }
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7642e9ec-f2d3-550f-b3ab-41d7b63e4d18",
+      "resource": {
+        "resourceType": "MedicationAdministration",
+        "id": "medadmin-tirzepatide-2",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "2601723",
+              "display": "tirzepatide"
+            }
+          ],
+          "text": "Mounjaro (tirzepatide) 5 mg once weekly"
+        },
+        "subject": {
+          "reference": "Patient/demo-patient-tirzepatide"
+        },
+        "effectiveDateTime": "2026-11-20T20:00:00+03:00",
+        "dosage": {
+          "route": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "34206005",
+                "display": "Subcutaneous route"
+              }
+            ]
+          },
+          "dose": {
+            "value": 5,
+            "unit": "mg",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg"
+          }
+        }
+      }
+    }
+  ]
+}
